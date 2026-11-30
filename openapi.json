@@ -63264,7 +63264,7 @@
         "additionalProperties": false,
         "properties": {
           "type": {
-            "description": "Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.",
+            "description": "Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.",
             "enum": [
               "FIXED",
               "VARIABLE"
@@ -63285,9 +63285,9 @@
               }
             ],
             "default": null,
-            "description": "Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending on the payment method.",
+            "description": "Fixed subscription amount in local currency. Required only for fixed amount subscriptions.",
             "examples": [
-              "10.00"
+              "25.00"
             ],
             "title": "Value"
           },
@@ -63317,6 +63317,38 @@
       "DlocalPIXSubscriptionOptions": {
         "additionalProperties": false,
         "properties": {
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not specified, the default is the current date.",
+            "examples": [
+              "2030-12-01"
+            ],
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not provided, the subscription will not expire.",
+            "examples": [
+              "2031-12-01"
+            ],
+            "title": "End Date"
+          },
           "amount": {
             "anyOf": [
               {
@@ -63330,7 +63362,7 @@
             "description": "Passes `subscription.amount` to the dLocal API for those connectors that need it.",
             "examples": [
               {
-                "min_value": "10.00",
+                "min_value": null,
                 "type": "FIXED",
                 "value": "589.01"
               }
@@ -63350,7 +63382,99 @@
             ],
             "title": "Frequency",
             "type": "string"
+          }
+        },
+        "required": [
+          "frequency"
+        ],
+        "title": "DlocalPIXSubscriptionOptions",
+        "type": "object"
+      },
+      "DlocalUPIOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "subscription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DlocalUPISubscriptionOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to tokenize a recurring payment.",
+            "examples": [
+              {
+                "amount": {
+                  "max_value": "500.00",
+                  "type": "VARIABLE"
+                },
+                "frequency": "MONTHLY"
+              }
+            ]
+          }
+        },
+        "title": "DlocalUPIOptions",
+        "type": "object"
+      },
+      "DlocalUPISubscriptionAmountOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "description": "Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.",
+            "enum": [
+              "FIXED",
+              "VARIABLE"
+            ],
+            "examples": [
+              "FIXED"
+            ],
+            "title": "Type",
+            "type": "string"
           },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Fixed subscription amount in local currency. Required only for fixed amount subscriptions.",
+            "examples": [
+              "25.00"
+            ],
+            "title": "Value"
+          },
+          "max_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maximum amount in local currency that can be charged for the subsequent recurring payments. Required only for variable amount subscriptions.",
+            "examples": [
+              "500.00"
+            ],
+            "title": "Max Value"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "DlocalUPISubscriptionAmountOptions",
+        "type": "object"
+      },
+      "DlocalUPISubscriptionOptions": {
+        "additionalProperties": false,
+        "properties": {
           "start_date": {
             "anyOf": [
               {
@@ -63361,7 +63485,7 @@
               }
             ],
             "default": null,
-            "description": "Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not specified, The default is the current date.",
+            "description": "Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not specified, the default is the current date.",
             "examples": [
               "2030-12-01"
             ],
@@ -63377,198 +63501,42 @@
               }
             ],
             "default": null,
-            "description": "Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not provided, the subscription will not expire.",
+            "description": "Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not provided, the subscription will not expire.",
             "examples": [
-              "2030-12-01"
+              "2031-12-01"
             ],
             "title": "End Date"
-          }
-        },
-        "required": [
-          "frequency"
-        ],
-        "title": "DlocalPIXSubscriptionOptions",
-        "type": "object"
-      },
-      "DlocalUPIOptions": {
-        "additionalProperties": false,
-        "properties": {
-          "wallet": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DlocalUPIWalletOptions"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet` data to the dLocal API for those connectors that need it."
-          }
-        },
-        "title": "DlocalUPIOptions",
-        "type": "object"
-      },
-      "DlocalUPIRecurringInfoOptions": {
-        "additionalProperties": false,
-        "properties": {
-          "subscription_frequency_unit": {
-            "description": "Indicates the frequency unit for the subscription. Allowed values are: `DAY`, `WEEK`, `MONTH`, `BI_MONTHLY`, `QUARTER`, `SEMI_ANNUALLY`, `YEAR`, `ONDEMAND`.",
-            "enum": [
-              "MONTH",
-              "WEEK",
-              "BI_MONTHLY",
-              "ONDEMAND",
-              "QUARTER",
-              "YEAR",
-              "SEMI_ANNUALLY",
-              "DAY"
-            ],
-            "examples": [
-              "MONTH"
-            ],
-            "title": "Subscription Frequency Unit",
-            "type": "string"
           },
-          "subscription_frequency": {
-            "description": "Indicates the frequency for the subscription.",
-            "examples": [
-              1
-            ],
-            "title": "Subscription Frequency",
-            "type": "integer"
-          },
-          "subscription_start_at": {
-            "description": "Indicates the start date for the subscription in format `YYYYMMDD`.",
-            "examples": [
-              "20231201"
-            ],
-            "title": "Subscription Start At",
-            "type": "string"
-          },
-          "subscription_end_at": {
-            "description": "Indicates the end date for the subscription in format `YYYYMMDD`.",
-            "examples": [
-              "20241201"
-            ],
-            "title": "Subscription End At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "subscription_frequency_unit",
-          "subscription_frequency",
-          "subscription_start_at",
-          "subscription_end_at"
-        ],
-        "title": "DlocalUPIRecurringInfoOptions",
-        "type": "object"
-      },
-      "DlocalUPIWalletOptions": {
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet.name` to the dLocal API for those connectors that need it.",
-            "examples": [
-              "John Doe"
-            ],
-            "title": "Name"
-          },
-          "email": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet.email` to the dLocal API for those connectors that need it.",
-            "examples": [
-              "john@example.com"
-            ],
-            "title": "Email"
-          },
-          "token": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet.token` to the dLocal API for those connectors that need it.",
-            "examples": [
-              "123456"
-            ],
-            "title": "Token"
-          },
-          "username": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet.username` to the dLocal API for those connectors that need it.",
-            "examples": [
-              "johnd"
-            ],
-            "title": "Username"
-          },
-          "verify": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet.verify` to the dLocal API for those connectors that need it.",
-            "examples": [
-              true
-            ],
-            "title": "Verify"
-          },
-          "recurring_info": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DlocalUPIRecurringInfoOptions"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Passes `wallet.recurring_info` to the dLocal API for those connectors that need it.",
+          "amount": {
+            "$ref": "#/components/schemas/DlocalUPISubscriptionAmountOptions",
+            "description": "Passes `subscription.amount` to the dLocal API.",
             "examples": [
               {
-                "subscription_end_at": "20241201",
-                "subscription_frequency": 1,
-                "subscription_frequency_unit": "MONTH",
-                "subscription_start_at": "20231201"
+                "max_value": "500.00",
+                "type": "VARIABLE"
               }
             ]
+          },
+          "frequency": {
+            "description": "Indicates the frequency for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `SEMI_ANNUAL`, `ANNUAL`.",
+            "enum": [
+              "WEEKLY",
+              "MONTHLY",
+              "SEMI_ANNUAL",
+              "ANNUAL"
+            ],
+            "examples": [
+              "MONTHLY"
+            ],
+            "title": "Frequency",
+            "type": "string"
           }
         },
-        "title": "DlocalUPIWalletOptions",
+        "required": [
+          "amount",
+          "frequency"
+        ],
+        "title": "DlocalUPISubscriptionOptions",
         "type": "object"
       },
       "DlocalWalletOptions": {
