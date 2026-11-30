@@ -37705,6 +37705,43 @@
             ],
             "description": "Provide buyer details for the transaction. No buyer resource will be created on Gr4vy when used."
           },
+          "buyer_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer Id",
+            "description": "The ID of a stored buyer to associate with this checkout session.",
+            "examples": [
+              "fe26475d-ec3e-4884-9553-f7356683f7f9"
+            ],
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
+          },
+          "buyer_external_identifier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer External Identifier",
+            "description": "The `external_identifier` of a stored buyer to associate with this checkout session.",
+            "examples": [
+              "buyer-12345"
+            ],
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
+          },
           "airline": {
             "anyOf": [
               {
@@ -38458,6 +38495,43 @@
               }
             ],
             "description": "Provide buyer details for the transaction. No buyer resource will be created on Gr4vy when used."
+          },
+          "buyer_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer Id",
+            "description": "The ID of a stored buyer to associate with this checkout session.",
+            "examples": [
+              "fe26475d-ec3e-4884-9553-f7356683f7f9"
+            ],
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
+          },
+          "buyer_external_identifier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer External Identifier",
+            "description": "The `external_identifier` of a stored buyer to associate with this checkout session.",
+            "examples": [
+              "buyer-12345"
+            ],
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
           },
           "airline": {
             "anyOf": [
