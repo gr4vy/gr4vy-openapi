@@ -56461,25 +56461,6 @@
       },
       "ThreeDSecureDataV1": {
         "properties": {
-          "cavv": {
-            "type": "string",
-            "title": "Cavv",
-            "description": "The cardholder authentication value or AAV.",
-            "examples": [
-              "3q2+78r+ur7erb7vyv66vv8="
-            ]
-          },
-          "eci": {
-            "type": "string",
-            "maxLength": 2,
-            "minLength": 1,
-            "pattern": "^0?\\d$",
-            "title": "Eci",
-            "description": "The ecommerce indicator for the 3DS transaction.",
-            "examples": [
-              "05"
-            ]
-          },
           "version": {
             "type": "string",
             "pattern": "^[12](\\.\\d+){0,2}$",
@@ -56510,6 +56491,25 @@
             "description": "The scheme/brand of the card that is used for 3-D Secure.",
             "examples": [
               "visa"
+            ]
+          },
+          "cavv": {
+            "type": "string",
+            "title": "Cavv",
+            "description": "The cardholder authentication value or AAV.",
+            "examples": [
+              "3q2+78r+ur7erb7vyv66vv8="
+            ]
+          },
+          "eci": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 1,
+            "pattern": "^0?\\d$",
+            "title": "Eci",
+            "description": "The ecommerce indicator for the 3DS transaction.",
+            "examples": [
+              "05"
             ]
           },
           "authentication_response": {
@@ -56542,10 +56542,10 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "cavv",
-          "eci",
           "version",
           "directory_response",
+          "cavv",
+          "eci",
           "authentication_response",
           "cavv_algorithm",
           "xid"
@@ -56554,25 +56554,6 @@
       },
       "ThreeDSecureDataV2": {
         "properties": {
-          "cavv": {
-            "type": "string",
-            "title": "Cavv",
-            "description": "The cardholder authentication value or AAV.",
-            "examples": [
-              "3q2+78r+ur7erb7vyv66vv8="
-            ]
-          },
-          "eci": {
-            "type": "string",
-            "maxLength": 2,
-            "minLength": 1,
-            "pattern": "^0?\\d$",
-            "title": "Eci",
-            "description": "The ecommerce indicator for the 3DS transaction.",
-            "examples": [
-              "05"
-            ]
-          },
           "version": {
             "type": "string",
             "pattern": "^[12](\\.\\d+){0,2}$",
@@ -56605,6 +56586,39 @@
               "visa"
             ]
           },
+          "cavv": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cavv",
+            "description": "The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.",
+            "examples": [
+              "3q2+78r+ur7erb7vyv66vv8="
+            ]
+          },
+          "eci": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2,
+                "minLength": 1,
+                "pattern": "^0?\\d$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eci",
+            "description": "The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is `I`.",
+            "examples": [
+              "05"
+            ]
+          },
           "authentication_response": {
             "anyOf": [
               {
@@ -56622,9 +56636,16 @@
             ]
           },
           "directory_transaction_id": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Directory Transaction Id",
-            "description": "The transaction identifier.",
+            "description": "The transaction identifier. May be null or omitted when `directory_response` is `I`.",
             "examples": [
               "c4e59ceb-a382-4d6a-bc87-385d591fa09d"
             ]
@@ -56633,11 +56654,8 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "cavv",
-          "eci",
           "version",
-          "directory_response",
-          "directory_transaction_id"
+          "directory_response"
         ],
         "title": "ThreeDSecureDataV2"
       },
