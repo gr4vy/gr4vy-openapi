@@ -24737,6 +24737,188 @@
         "x-speakeasy-group": "merchant-accounts.three-ds-configuration"
       }
     },
+    "/merchant-accounts/{merchant_account_id}/network-token-enrollments/{network_token_enrollment_id}": {
+      "get": {
+        "tags": [
+          "Merchant accounts - Network token enrollments"
+        ],
+        "summary": "Get network token enrollment",
+        "description": "Get a network token enrollment of a merchant account.",
+        "operationId": "get_network_token_enrollment",
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "merchant-accounts.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "merchant_account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ID of the merchant account.",
+              "examples": [
+                "merchant-12345"
+              ],
+              "title": "Merchant Account Id"
+            },
+            "description": "The ID of the merchant account."
+          },
+          {
+            "name": "network_token_enrollment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "The ID of the network token enrollment.",
+              "examples": [
+                "b0a3c3f2-6a8e-4d2e-9a43-1f6f3b1c2d10"
+              ],
+              "title": "Network Token Enrollment Id"
+            },
+            "description": "The ID of the network token enrollment."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkTokenEnrollment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request was unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error401"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The credentials were invalid or the caller did not have permission to act on the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error404"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "The request method was not allowed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error405"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A duplicate record was found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error409"
+                }
+              }
+            }
+          },
+          "425": {
+            "description": "The request was too early.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error425"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests were made.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error429"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server encountered an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error500"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The server encountered an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error502"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The server encountered an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error504"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-name-override": "get",
+        "x-speakeasy-group": "merchant-accounts.network-token-enrollments"
+      }
+    },
     "/monitoring/metrics": {
       "post": {
         "tags": [
@@ -46874,6 +47056,277 @@
         ],
         "title": "NetworkTokenCreate"
       },
+      "NetworkTokenEnrollment": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "network-token-enrollment",
+            "title": "Type",
+            "description": "Always `network-token-enrollment`.",
+            "default": "network-token-enrollment",
+            "examples": [
+              "network-token-enrollment"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "The ID of the network token enrollment.",
+            "examples": [
+              "b0a3c3f2-6a8e-4d2e-9a43-1f6f3b1c2d10"
+            ]
+          },
+          "merchant_account_id": {
+            "type": "string",
+            "title": "Merchant Account Id",
+            "description": "The ID of the merchant account the enrollment is for.",
+            "examples": [
+              "merchant-12345"
+            ]
+          },
+          "scheme": {
+            "$ref": "#/components/schemas/CardScheme",
+            "description": "The card scheme the merchant account is enrolled with.",
+            "examples": [
+              "visa"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/NetworkTokenEnrollmentStatus",
+            "description": "The status of the enrollment.",
+            "examples": [
+              "processing"
+            ]
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NetworkTokenEnrollmentErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the enrollment failed, when its status is `failed`.",
+            "examples": [
+              "rejected"
+            ]
+          },
+          "raw_response_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Response Code",
+            "description": "The response code returned by the provider.",
+            "examples": [
+              "OK"
+            ]
+          },
+          "raw_response_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Response Description",
+            "description": "The response message returned by the provider.",
+            "examples": [
+              "Validation failed"
+            ]
+          },
+          "requestor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requestor Id",
+            "description": "The token requestor ID assigned by the provider, when known.",
+            "examples": [
+              "3a4e8852-e375-11f1-a4cd-eb27ab54fae3"
+            ]
+          },
+          "app_id": {
+            "type": "string",
+            "title": "App Id",
+            "description": "The application ID used for the enrollment. Matches the merchant account's network tokens application ID for this scheme.",
+            "examples": [
+              "89e15184-ec62-4c54-9921-5c4817c17487"
+            ]
+          },
+          "scheme_requestor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Requestor Id",
+            "description": "The token requestor ID assigned by the card scheme, when known.",
+            "examples": [
+              "40000000079"
+            ]
+          },
+          "accept_existing_registration": {
+            "type": "boolean",
+            "title": "Accept Existing Registration",
+            "description": "Whether the enrollment was submitted accepting an existing registration with the card scheme.",
+            "examples": [
+              false
+            ]
+          },
+          "request": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request",
+            "description": "The exact payload sent to the provider. Masked for callers without access to personal data.",
+            "examples": [
+              "{\"tspId\": \"VTS\"}"
+            ]
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NetworkTokenEnrollmentCreator"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The user or API key pair that submitted the enrollment."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "The date and time when the enrollment was submitted.",
+            "examples": [
+              "2013-07-16T19:23:00.000+00:00"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At",
+            "description": "The date and time when the enrollment was last updated.",
+            "examples": [
+              "2013-07-16T19:23:00.000+00:00"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "merchant_account_id",
+          "scheme",
+          "status",
+          "app_id",
+          "accept_existing_registration",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "NetworkTokenEnrollment"
+      },
+      "NetworkTokenEnrollmentCreator": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "The ID of the user or API key pair that submitted the enrollment.",
+            "examples": [
+              "fe26475d-ec3e-4884-9553-f7356683f7f9"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The name of the user or API key pair that submitted the enrollment.",
+            "examples": [
+              "John Doe"
+            ]
+          },
+          "email_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Address",
+            "description": "The email address of the user that submitted the enrollment, when it was submitted by a dashboard user.",
+            "examples": [
+              "john.doe@example.com"
+            ]
+          },
+          "thumbprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbprint",
+            "description": "The thumbprint of the API key pair that submitted the enrollment, when it was submitted with an API key.",
+            "examples": [
+              "6zsbrjs0Cp4M4Ebz8sfHqUKGiG9Sd0lF2sfKp5-w-nk"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "NetworkTokenEnrollmentCreator"
+      },
+      "NetworkTokenEnrollmentErrorCode": {
+        "type": "string",
+        "enum": [
+          "already_configured",
+          "already_registered",
+          "provider_error",
+          "rejected",
+          "timeout"
+        ],
+        "title": "NetworkTokenEnrollmentErrorCode"
+      },
+      "NetworkTokenEnrollmentStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "processing",
+          "succeeded",
+          "failed"
+        ],
+        "title": "NetworkTokenEnrollmentStatus"
+      },
       "NetworkTokenPaymentMethodCreate": {
         "properties": {
           "method": {
@@ -67456,6 +67909,10 @@
     {
       "name": "Merchant accounts - 3DS configuration",
       "description": "Manage 3DS profiles for merchant accounts."
+    },
+    {
+      "name": "Merchant accounts - Network token enrollments",
+      "description": "Enroll merchant accounts with card schemes for network tokens."
     },
     {
       "name": "Monitoring",
