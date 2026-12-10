@@ -36817,6 +36817,36 @@
               "DE"
             ]
           },
+          "card_issuer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Issuer Name",
+            "description": "The card issuer.",
+            "examples": [
+              "Bank of America NA"
+            ]
+          },
+          "card_product_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Product Name",
+            "description": "The card product.",
+            "examples": [
+              "Visa Electron"
+            ]
+          },
           "required_fields": {
             "anyOf": [
               {
@@ -38401,6 +38431,36 @@
             "description": "The country the card was issued in.",
             "examples": [
               "US"
+            ]
+          },
+          "card_issuer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Issuer Name",
+            "description": "The card issuer.",
+            "examples": [
+              "Bank of America NA"
+            ]
+          },
+          "card_product_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Product Name",
+            "description": "The card product.",
+            "examples": [
+              "Visa Electron"
             ]
           }
         },
