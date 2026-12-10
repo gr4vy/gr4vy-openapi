@@ -38284,6 +38284,19 @@
             "description": "The unique identifier of an existing payment service. When provided, the created transaction will be processed by the given payment service and any routing rules will be skipped.",
             "x-gr4vy-docs-ignore": true
           },
+          "three_d_secure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutSessionThreeDSecure"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The 3DS options to use when authenticating the checkout session's card.",
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
+          },
           "type": {
             "type": "string",
             "const": "checkout-session",
@@ -38960,6 +38973,36 @@
         ],
         "title": "CheckoutSessionSecureFields"
       },
+      "CheckoutSessionThreeDSecure": {
+        "properties": {
+          "challenge_preferences": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "05",
+                    "10"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 1,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Challenge Preferences",
+            "description": "The challenge preference to request in the 3DS authentication.",
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CheckoutSessionThreeDSecure"
+      },
       "CheckoutSessionUpdate": {
         "properties": {
           "cart_items": {
@@ -39104,6 +39147,19 @@
             "title": "Payment Service Id",
             "description": "The unique identifier of an existing payment service. When provided, the created transaction will be processed by the given payment service and any routing rules will be skipped.",
             "x-gr4vy-docs-ignore": true
+          },
+          "three_d_secure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutSessionThreeDSecure"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The 3DS options to use when authenticating the checkout session's card.",
+            "x-gr4vy-docs-ignore": true,
+            "x-speakeasy-ignore": true
           },
           "expires_in": {
             "type": "number",
