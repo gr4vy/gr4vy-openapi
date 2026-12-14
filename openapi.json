@@ -63936,6 +63936,13 @@
         "title": "ChaseOptions",
         "type": "object"
       },
+      "CustomOptions": {
+        "additionalProperties": true,
+        "description": "Options for a custom (bring your own) connector. The merchant's adapter\ndefines the keys, so any key is accepted and forwarded to it.",
+        "properties": {},
+        "title": "CustomOptions",
+        "type": "object"
+      },
       "CybersourceAntiFraudOptions": {
         "additionalProperties": false,
         "properties": {
@@ -67635,6 +67642,42 @@
             ],
             "default": null,
             "description": "Custom options to be passed to the `chaseorbital-card` connector."
+          },
+          "custom-custom_push": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Custom options to be passed to the `custom-custom_push` connector."
+          },
+          "custom-custom_redirect": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Custom options to be passed to the `custom-custom_redirect` connector."
+          },
+          "custom-custom_tokenize": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Custom options to be passed to the `custom-custom_tokenize` connector."
           },
           "cybersource-anti-fraud": {
             "anyOf": [
