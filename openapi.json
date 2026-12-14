@@ -58020,7 +58020,7 @@
                 "type": "null"
               }
             ],
-            "description": "3DS result value. Required if authentication status is \"C\".",
+            "description": "3DS result value. Required if authentication status is \"C\", ignored otherwise.",
             "examples": [
               {
                 "transaction_status": "Y"
@@ -58046,6 +58046,7 @@
               "R",
               "U",
               "C",
+              "I",
               "timeout"
             ],
             "title": "Transaction Status",
@@ -58057,6 +58058,7 @@
               "R",
               "U",
               "C",
+              "I",
               "timeout"
             ]
           }
