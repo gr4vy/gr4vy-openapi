@@ -43480,6 +43480,15 @@
       },
       "MastercardNetworkTokenEnrollmentCreate": {
         "properties": {
+          "accept_existing_registration": {
+            "type": "boolean",
+            "title": "Accept Existing Registration",
+            "description": "Accept a registration that already exists with the card scheme, whoever registered it, instead of failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for Mastercard, the existing program is updated with the details sent.",
+            "default": false,
+            "examples": [
+              false
+            ]
+          },
           "scheme": {
             "type": "string",
             "const": "mastercard",
@@ -62844,6 +62853,15 @@
       },
       "VisaNetworkTokenEnrollmentCreate": {
         "properties": {
+          "accept_existing_registration": {
+            "type": "boolean",
+            "title": "Accept Existing Registration",
+            "description": "Accept a registration that already exists with the card scheme, whoever registered it, instead of failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for Mastercard, the existing program is updated with the details sent.",
+            "default": false,
+            "examples": [
+              false
+            ]
+          },
           "scheme": {
             "type": "string",
             "const": "visa",
